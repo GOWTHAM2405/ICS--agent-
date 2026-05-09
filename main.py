@@ -37,7 +37,7 @@ class ClientIQResponse(BaseModel):
 async def run_clientiq(request: ClientIQRequest):
     try:
         # ── Step 1: Run Agent ─────────────────────────
-        print("\n🚀 ClientIQ Agent Started...")
+        print("\n ClientIQ Agent Started...")
         print("─" * 40)
         
         results = run_agent(
@@ -45,15 +45,15 @@ async def run_clientiq(request: ClientIQRequest):
         )
 
         company_name = results["company_info"].get("Company", "Unknown")
-        print(f"\n✅ Agent complete — {len(results['parameters'])} parameters filled")
+        print(f"\n Agent complete — {len(results['parameters'])} parameters filled")
 
         # ── Step 2: Generate Excel ────────────────────
-        print("\n📊 Generating Excel report...")
+        print("\n Generating Excel report...")
         excel_file = generate_excel(results)
-        print(f"✅ Excel saved: {excel_file}")
+        print(f" Excel saved: {excel_file}")
 
         # ── Step 3: Send Email ────────────────────────
-        print("\n📧 Sending email to team...")
+        print("\n Sending email to team...")
         email_sent = send_email(
             excel_filename=excel_file,
             company_info=results["company_info"],
@@ -72,14 +72,14 @@ async def run_clientiq(request: ClientIQRequest):
         )
 
     except Exception as e:
-        print(f"❌ Error: {str(e)}")
+        print(f" Error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # ── Health check ──────────────────────────────────────
 @app.get("/")
 async def root():
     return {
-        "status": "ClientIQ is running 🚀",
+        "status": "ClientIQ is running ",
         "version": "1.0.0"
     }
 
